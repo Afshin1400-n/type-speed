@@ -4,19 +4,25 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
+type User = {
+  username: string;
+  password: string;
+};
+
+
 export default function LoginPage() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [username, setUsername] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
   const router = useRouter();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
 
-    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const users: User[] = JSON.parse(localStorage.getItem("users") || "[]");
     const user = users.find(u => u.username === username && u.password === password);
 
     if (user) {
@@ -92,7 +98,7 @@ export default function LoginPage() {
               text-white font-bold rounded-xl transition-all duration-200 
               shadow-md hover:shadow-lg disabled:opacity-40 cursor-pointer"
             >
-              {loading ? "⏳ Signing in..." : "🚀 Sign In"}
+              {loading ? "⏳ Signing in..." : "🚀 Login In"}
             </button>
           </form>
 

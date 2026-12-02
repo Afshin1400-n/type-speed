@@ -30,7 +30,7 @@ export default function Home() {
   const [time, setTime] = useState<number>(0);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [isFinished, setIsFinished] = useState<boolean>(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const focusRef = useRef<HTMLInputElement | null>(null);
   const [word, setWord] = useState<string>("؟");
   const [inputValue, setInputValue] = useState<string>("");

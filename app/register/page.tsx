@@ -4,16 +4,22 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
+type User = {
+  username: string;
+  password: string;
+};
+
+
 export default function RegisterPage() {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [username, setUsername] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const [error, setError] = useState<string>("");
+  const [success, setSuccess] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
   const router = useRouter();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
@@ -37,15 +43,15 @@ export default function RegisterPage() {
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    const users:User[] = JSON.parse(localStorage.getItem("users") || "[]");
 
-    if (users.find(u => u.username === username)) {
+    if (users.find((u) => u.username === username)) {
       setError("This username is already taken");
       setLoading(false);
       return;
     }
 
-    const newUser = { username, password };
+    const newUser:User = { username, password };
     users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
 
