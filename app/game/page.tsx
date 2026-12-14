@@ -41,7 +41,6 @@ export default function Home() {
   const [filterLength, setFilterLength] = useState<number | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const router = useRouter();
-  const [message, setMessage] = useState<string>("");
   const [isStop, setIsStop] = useState<boolean>(false);
   const [showModal, setShowModal] = useState<boolean>(false);
   const [newRecordTime, setNewRecordTime] = useState<number>(0);
@@ -254,12 +253,12 @@ export default function Home() {
 
               <div className="space-y-3">
                 <div className="bg-black/30 rounded-lg p-4 backdrop-blur-sm border border-white/10">
-                  <Word word={word} suppressHydrationWarning />
+                  <Word word={word}  />
                 </div>
 
                 <div className="flex items-center gap-3">
                   <div className="flex-1 bg-black/30 rounded-lg p-2 backdrop-blur-sm border border-white/10">
-                    <Timer time={time} formatTime={formatTime} suppressHydrationWarning />
+                    <Timer time={time} formatTime={formatTime}  />
                   </div>
                 </div>
 
@@ -271,7 +270,6 @@ export default function Home() {
                     disabled={isDisable}
                     colors={colors}
                     word={word}
-                    suppressHydrationWarning
                   />
                 </div>
 
@@ -336,7 +334,7 @@ export default function Home() {
                 </button>
               </div>
 
-              <Records records={filteredRecords} suppressHydrationWarning />
+              <Records records={filteredRecords} />
             </div>
           </div>
         </div>
